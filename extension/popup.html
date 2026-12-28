@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora Alicia: cuentas paso a paso</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><img src="icons/48.png" alt="" width="28" height="28"><h1>Cuentas paso a paso</h1></header>
+<nav role="tablist" aria-label="Secciones">
+  <button role="tab" id="t-res" aria-controls="p-res" aria-selected="true">Resolver</button>
+  <button role="tab" id="t-fra" aria-controls="p-fra" aria-selected="false" tabindex="-1">Fracciones</button>
+  <button role="tab" id="t-pra" aria-controls="p-pra" aria-selected="false" tabindex="-1">Practicar</button>
+</nav>
+<main>
+<section role="tabpanel" id="p-res" aria-labelledby="t-res">
+  <form id="f-res" class="fila" autocomplete="off">
+    <input id="a" inputmode="decimal" aria-label="Primer número" maxlength="14" placeholder="125">
+    <select id="op" aria-label="Operación"><option>÷</option><option>×</option><option>+</option><option>−</option></select>
+    <input id="b" inputmode="decimal" aria-label="Segundo número" maxlength="14" placeholder="4">
+    <button class="ok">Resolver</button>
+  </form>
+  <div id="r-res" aria-live="polite"><p class="nota">Escribe dos números y verás la cuenta colocada y cada paso. Vale con coma o con punto decimal.</p></div>
+</section>
+<section role="tabpanel" id="p-fra" aria-labelledby="t-fra" hidden>
+  <form id="f-fra" class="fila" autocomplete="off">
+    <span class="frac"><input id="n1" inputmode="numeric" aria-label="Numerador de la primera fracción" maxlength="5" placeholder="2"><input id="d1" inputmode="numeric" aria-label="Denominador de la primera fracción" maxlength="5" placeholder="3"></span>
+    <select id="opf" aria-label="Operación con fracciones"><option>+</option><option>−</option><option>×</option><option>÷</option></select>
+    <span class="frac"><input id="n2" inputmode="numeric" aria-label="Numerador de la segunda fracción" maxlength="5" placeholder="1"><input id="d2" inputmode="numeric" aria-label="Denominador de la segunda fracción" maxlength="5" placeholder="4"></span>
+    <button class="ok">Resolver</button>
+  </form>
+  <div id="r-fra" aria-live="polite"><p class="nota">Numerador arriba y denominador abajo. El resultado sale simplificado.</p></div>
+</section>
+<section role="tabpanel" id="p-pra" aria-labelledby="t-pra" hidden>
+  <div class="fila">
+    <select id="opp" aria-label="Qué quieres practicar"><option value="+">Sumas</option><option value="−">Restas</option><option value="×">Multiplicaciones</option><option value="÷">Divisiones</option></select>
+    <select id="niv" aria-label="Nivel"><option value="1">Fácil</option><option value="2">Medio</option><option value="3">Difícil</option></select>
+    <span id="marca" class="marca" aria-live="polite"></span>
+  </div>
+  <form id="f-pra" class="fila" autocomplete="off">
+    <strong id="enun"></strong>
+    <input id="resp" inputmode="numeric" aria-label="Tu respuesta" maxlength="9">
+    <button class="ok">Corregir</button>
+  </form>
+  <div id="r-pra" aria-live="polite"></div>
+  <div class="fila"><button type="button" id="ver" class="sec">Ver los pasos</button><button type="button" id="otra" class="sec">Otra cuenta</button></div>
+</section>
+</main>
+<footer>Funciona sin conexión y no guarda datos. Guías y fichas para imprimir en <a href="https://calculadoraaliciaonline.net/" target="_blank">calculadoraaliciaonline.net</a></footer>
+<script src="motor.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

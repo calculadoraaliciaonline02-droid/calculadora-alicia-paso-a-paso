@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Calculadora Alicia: cuentas paso a paso",
+  "short_name": "Calculadora Alicia",
+  "version": "1.0.0",
+  "description": "Resuelve sumas, restas, multiplicaciones, divisiones y fracciones con todos los pasos, y practica con ejercicios que se corrigen solos.",
+  "homepage_url": "https://calculadoraaliciaonline.net/",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Calculadora Alicia", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } }
+}

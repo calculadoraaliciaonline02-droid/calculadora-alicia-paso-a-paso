@@ -2,7 +2,7 @@
 
 Extensión gratuita para Microsoft Edge y Google Chrome que resuelve cuentas de primaria y secundaria enseñando el procedimiento, no solo el resultado.
 
-**[Pruébala en el navegador, sin instalar nada](https://calculadoraaliciaonline02-droid.github.io/calculadora-alicia-paso-a-paso/extension/popup.html)**
+**[Pruébala en el navegador, sin instalar nada](https://calculadoraaliciaonline02-droid.github.io/calculadora-alicia-paso-a-paso/)**
 
 ## Qué hace
 

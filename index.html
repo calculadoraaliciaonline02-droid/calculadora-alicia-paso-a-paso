@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuentas y fracciones paso a paso: demo de la extensión gratuita</title>
+<meta name="description" content="Prueba en el navegador la extensión que coloca sumas, restas, multiplicaciones, divisiones y fracciones como en el cuaderno y explica cada paso.">
+<link rel="canonical" href="https://calculadoraaliciaonline02-droid.github.io/calculadora-alicia-paso-a-paso/">
+<link rel="icon" href="extension/icons/48.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#121212;color:#f4f4f4;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cont{max-width:1040px;margin:0 auto;padding:32px 20px 48px}
+.arriba{display:grid;grid-template-columns:minmax(0,1fr) 382px;gap:40px;align-items:start}
+.texto{max-width:660px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 16px}
+h2{font-size:24px;line-height:1.25;margin:40px 0 10px}
+p,ul,ol{margin:0 0 14px}
+li{margin-bottom:6px}
+a{color:#ff9d4d}
+iframe{width:100%;height:610px;border:1px solid #3a3a3a;border-radius:12px;background:#121212}
+pre{background:#1f1f1f;border:1px solid #3a3a3a;border-radius:10px;padding:14px;font:17px/1.4 ui-monospace,Consolas,Menlo,monospace;overflow-x:auto;margin:0 0 14px}
+code{background:#1f1f1f;padding:1px 5px;border-radius:5px;font-size:.92em}
+footer{border-top:1px solid #3a3a3a;margin-top:40px;padding-top:16px;color:#c2c2c2;font-size:15px}
+@media(max-width:860px){.arriba{grid-template-columns:minmax(0,1fr);gap:24px}iframe{max-width:382px}}
+</style>
+</head>
+<body>
+<div class="cont">
+<div class="arriba">
+<header>
+<h1>Cuentas y fracciones paso a paso, en una extensión gratuita</h1>
+<p>Una calculadora normal te da 31,25 y se calla. Esta extensión para Microsoft Edge y Google Chrome escribe la cuenta como en el cuaderno y explica de dónde sale cada cifra.</p>
+<p>Lo que ves en esta página es la extensión de verdad. Escribe dos números, elige la operación y pulsa <strong>Resolver</strong>. Con los campos vacíos resuelve el ejemplo que aparece en gris.</p>
+<ul>
+<li><strong>Resolver:</strong> sumas, restas, multiplicaciones y divisiones, con coma o con punto decimal.</li>
+<li><strong>Fracciones:</strong> las cuatro operaciones, con m.c.m., simplificación y número mixto.</li>
+<li><strong>Practicar:</strong> cuentas nuevas en tres niveles, corregidas al momento.</li>
+</ul>
+<p>Funciona sin conexión, no pide permisos y no guarda ni envía datos.</p>
+</header>
+<iframe src="extension/popup.html" title="Demo de la extensión Cuentas paso a paso"></iframe>
+</div>
+
+<div class="texto">
+<h2>Ejemplo: 125 entre 4</h2>
+<p>El cociente entero es 31 y sobra 1. En vez de parar ahí, se escribe la coma y se añade un cero al resto:</p>
+<ol>
+<li>12 entre 4 son 3 y no sobra nada.</li>
+<li>Baja el 5: 5 entre 4 es 1 y sobra 1.</li>
+<li>Escribe la coma en el cociente y añade un 0: 10 entre 4 son 2 y sobran 2.</li>
+<li>Añade otro 0: 20 entre 4 son 5 y no sobra nada.</li>
+</ol>
+<p>El resultado es 31,25. Para comprobarlo, multiplica: 31,25 × 4 = 125.</p>
+
+<h2>Ejemplo: 5/6 + 3/4</h2>
+<p>Los denominadores son distintos, así que primero hay que igualarlos. El mínimo común múltiplo de 6 y 4 es 12:</p>
+<pre>5/6 = 10/12
+3/4 =  9/12
+10/12 + 9/12 = 19/12</pre>
+<p>19/12 ya no se puede simplificar. Como número mixto es 1 y 7/12.</p>
+
+<h2>Cómo instalarla sin pasar por la tienda</h2>
+<ol>
+<li>Descarga el <a href="https://github.com/calculadoraaliciaonline02-droid/calculadora-alicia-paso-a-paso">proyecto en GitHub</a> con <strong>Code &gt; Download ZIP</strong> y descomprímelo.</li>
+<li>Abre <code>edge://extensions</code> o <code>chrome://extensions</code> y activa el modo de desarrollador.</li>
+<li>Pulsa <strong>Cargar descomprimida</strong> y elige la carpeta <code>extension</code>.</li>
+</ol>
+
+<h2>Hasta dónde llega</h2>
+<p>Admite números de hasta 9 cifras enteras y 4 decimales. Si una división no termina, se detiene en el cuarto decimal y lo avisa. No resuelve ecuaciones ni operaciones combinadas: para eso están la calculadora completa y las guías con fichas en PDF de <a href="https://calculadoraaliciaonline.net/">Calculadora Alicia Online</a>.</p>
+</div>
+<footer>Código abierto con licencia MIT. Hecho por el equipo de Calculadora Alicia Online.</footer>
+</div>
+</body>
+</html>

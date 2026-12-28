@@ -1,0 +1,16 @@
+{
+  "name": "calculadora-alicia-escritorio",
+  "productName": "Calculadora Alicia",
+  "version": "1.0.0",
+  "description": "Cuentas y fracciones paso a paso, sin conexión",
+  "main": "main.js",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://calculadoraaliciaonline.net/",
+  "devDependencies": {
+    "electron": "45.8.2"
+  },
+  "scripts": {
+    "start": "electron ."
+  }
+}

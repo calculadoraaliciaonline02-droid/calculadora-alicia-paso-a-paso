@@ -19,6 +19,16 @@ Funciona sin conexión, no pide permisos y no guarda ni envía datos.
 3. Activa el **modo de desarrollador**.
 4. Pulsa **Cargar descomprimida** y elige la carpeta `extension`.
 
+## App para Linux
+
+`escritorio/` contiene la misma calculadora como app de escritorio y `snap/` la receta para el Snap Store. Para abrirla desde el repositorio:
+
+```sh
+cd escritorio
+npm install
+npm start
+```
+
 ## Usar el motor en otro proyecto
 
 `extension/motor.js` no tiene dependencias y calcula con enteros, así que no arrastra errores de coma flotante.

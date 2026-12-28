@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Calculadora Alicia
+GenericName=Calculadora paso a paso
+Comment=Resuelve cuentas y fracciones y explica cada paso
+Exec=calculadora-alicia
+Icon=${SNAP}/meta/gui/calculadora-alicia.svg
+Terminal=false
+Categories=Education;Math;
+Keywords=calculadora;cuentas;fracciones;división;multiplicación;matemáticas;primaria;
+StartupWMClass=Calculadora Alicia

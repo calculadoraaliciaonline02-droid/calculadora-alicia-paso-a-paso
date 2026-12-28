@@ -1,0 +1,39 @@
+name: Snap
+on:
+  workflow_dispatch:
+  push:
+    paths: ['snap/**', 'escritorio/**', 'extension/**', '.github/workflows/snap.yml']
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir
+        run: |
+          sudo snap install snapcraft --classic
+          sudo snapcraft pack --destructive-mode --verbosity=brief
+          ls -lh *.snap
+      - name: Instalar con el aislamiento normal
+        run: |
+          sudo snap install --dangerous ./*.snap
+          snap connections calculadora-alicia
+      - name: Abrir y leer la ventana
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb imagemagick tesseract-ocr tesseract-ocr-spa > /dev/null
+          export DISPLAY=:77
+          Xvfb :77 -screen 0 1280x900x24 > /dev/null 2>&1 &
+          sleep 2
+          calculadora-alicia > salida.txt 2>&1 &
+          sleep 25
+          import -window root ventana.png
+          tesseract ventana.png - -l spa --psm 6 | tee ventana.txt
+          echo '--- salida de la app'
+          head -c 3000 salida.txt
+          echo '--- bloqueos del aislamiento'
+          sudo journalctl -k --no-pager | grep -i 'calculadora-alicia' | grep -i denied | sed 's/.*apparmor/apparmor/' | sort | uniq -c | head -20 || true
+          pgrep -f app/calculadora-alicia > /dev/null
+          grep -qi 'Resolver' ventana.txt

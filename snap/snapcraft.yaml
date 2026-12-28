@@ -1,0 +1,68 @@
+name: calculadora-alicia
+title: Calculadora Alicia
+version: "1.0.0"
+summary: Cuentas y fracciones paso a paso, como en el cuaderno
+description: |
+  Una calculadora normal te da 31,25 y se calla. Esta escribe la cuenta como en el cuaderno y explica de dónde sale cada cifra.
+
+  **Resolver**
+  Sumas, restas, multiplicaciones y divisiones, con coma o con punto decimal. Verás la cuenta colocada y una explicación por línea.
+
+  **Fracciones**
+  Suma, resta, multiplica y divide dos fracciones, con el mínimo común múltiplo, la simplificación y el número mixto.
+
+  **Practicar**
+  Cuentas nuevas en tres niveles, corregidas al momento. Si te atascas, puedes ver los pasos.
+
+  Está pensada para alumnado de primaria y secundaria, y para las familias y docentes que lo acompañan. Funciona sin conexión, no pide permiso para usar la red y no guarda ni envía datos.
+
+  Admite números de hasta 9 cifras enteras y 4 decimales. No resuelve ecuaciones ni operaciones combinadas.
+
+  En la web de Calculadora Alicia Online hay guías por tema y fichas en PDF para imprimir.
+license: MIT
+website: https://calculadoraaliciaonline.net/
+contact: https://calculadoraaliciaonline.net/contacto/
+source-code: https://github.com/calculadoraaliciaonline02-droid/calculadora-alicia-paso-a-paso
+issues: https://github.com/calculadoraaliciaonline02-droid/calculadora-alicia-paso-a-paso/issues
+
+base: core24
+grade: stable
+confinement: strict
+compression: lzo
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  calculadora-alicia:
+    command: app/calculadora-alicia --no-sandbox
+    extensions: [gnome]
+    plugs:
+      - browser-support
+    environment:
+      TMPDIR: $XDG_RUNTIME_DIR
+
+parts:
+  app:
+    plugin: nil
+    source: .
+    build-snaps:
+      - node/22/stable
+    build-environment:
+      - ELECTRON_GET_USE_PROXY: "1"
+    override-build: |
+      cd escritorio
+      npm install --no-package-lock --no-audit --no-fund
+      node node_modules/electron/install.js
+      cd ..
+      sh escritorio/empaquetar.sh "$CRAFT_PART_INSTALL/app"
+    stage-packages:
+      - libasound2t64
+      - libcups2t64
+      - libnspr4
+      - libnss3
+    prime:
+      - -usr/share/doc
+      - -usr/share/man
+      - -usr/share/lintian

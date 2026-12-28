@@ -1,0 +1,28 @@
+name: Plantilla de Calc
+on:
+  push:
+    paths: ["plantilla/crear.py", ".github/workflows/plantilla.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  crear:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-calc fonts-liberation poppler-utils python3-openpyxl
+      - name: Crear la plantilla y las capturas
+        run: |
+          cd plantilla
+          python3 crear.py practicar-cuentas-y-fracciones.xlsx
+          soffice --headless --convert-to ots practicar-cuentas-y-fracciones.xlsx
+          soffice --headless --convert-to pdf practicar-cuentas-y-fracciones.ots
+          pdftoppm -r 110 -png practicar-cuentas-y-fracciones.pdf captura
+          rm practicar-cuentas-y-fracciones.xlsx practicar-cuentas-y-fracciones.pdf
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plantilla
+          git commit -m "Plantilla de Calc: archivo y capturas"
+          git push

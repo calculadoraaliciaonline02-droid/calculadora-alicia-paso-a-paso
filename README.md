@@ -53,6 +53,10 @@ Las operaciones se escriben con los signos `+`, `−`, `×` y `÷`. Límites: 9 
 
 `node test.js` compara más de 90 000 cuentas, fracciones y ejercicios al azar con un cálculo independiente.
 
+## Plantilla para LibreOffice Calc
+
+La carpeta `plantilla/` genera una hoja con cuentas y fracciones para practicar, con las soluciones aparte y sin macros. Está publicada como [plantilla gratuita en LibreOffice Extensions](https://extensions.libreoffice.org/en/extensions/show/99992).
+
 ## Más material
 
 En [calculadoraaliciaonline.net](https://calculadoraaliciaonline.net/) están la calculadora completa, las guías por tema y las fichas en PDF para imprimir.

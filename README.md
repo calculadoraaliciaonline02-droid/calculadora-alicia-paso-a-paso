@@ -4,6 +4,8 @@ Extensión gratuita para Microsoft Edge y Google Chrome que resuelve cuentas de 
 
 **[Pruébala en el navegador, sin instalar nada](https://calculadoraaliciaonline02-droid.github.io/calculadora-alicia-paso-a-paso/)**
 
+**[Instálala gratis desde la tienda de Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/hoencacbiamoledfhljnhibnbpbhhpec)**
+
 ## Qué hace
 
 - **Resolver:** sumas, restas, multiplicaciones y divisiones con la cuenta colocada como en el cuaderno y una explicación por línea. Admite decimales con coma o con punto.
@@ -12,7 +14,7 @@ Extensión gratuita para Microsoft Edge y Google Chrome que resuelve cuentas de 
 
 Funciona sin conexión, no pide permisos y no guarda ni envía datos.
 
-## Probarla sin la tienda
+## Instalarla sin la tienda (Chrome o Edge)
 
 1. Descarga este repositorio (**Code > Download ZIP**) y descomprímelo.
 2. Abre `edge://extensions` o `chrome://extensions`.
